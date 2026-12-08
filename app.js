@@ -1,3 +1,4 @@
+import { count, statsAllowed, setStatsAllowed, onStatsChange } from "./count.js";
 import { unrollDocument } from "./core.js";
 import { readMxl, decodeUtf8 } from "./mxl.js";
 const $ = (id) => document.getElementById(id);
@@ -41,11 +42,19 @@ $("file").addEventListener("change", async () => {
     notes.push({ level: "info", text: "Repeat barlines, numbered endings and navigation markings were removed from the output so it reads straight through, and measures were renumbered from 1. Check the result in your notation program before printing or sharing." });
     $("notes").innerHTML = notes.map(n => `<div class="note ${n.level}">${esc(n.text)}</div>`).join("");
     $("order").textContent = r.order.map(i => r.labels[i]).join(" ");
-    $("status").innerHTML = `<div class="empty" role="status">Done: ${esc(f.name)}</div>`;
+    $("status").innerHTML = `<div class="empty" role="status">Done: ${esc(f.name)}</div>`; count("unroll", "run-ok");
     $("out").hidden = false;
   } catch (e) {
     if (my !== req) return;
     reset();
-    $("status").innerHTML = `<div class="error" role="alert">${esc(e && e.name === "UnsupportedError" ? "Not supported: " + e.message : (e && e.message) || String(e))} No file was created.</div>`;
+    count("unroll", e && e.name === "UnsupportedError" ? "run-unsupported" : "run-error"); $("status").innerHTML = `<div class="error" role="alert">${esc(e && e.name === "UnsupportedError" ? "Not supported: " + e.message : (e && e.message) || String(e))} No file was created.</div>`;
   }
 });
+
+const statsBox = document.getElementById("stats");
+if (statsBox) {
+  statsBox.checked = statsAllowed();
+  onStatsChange((v) => { statsBox.checked = v; });
+  statsBox.addEventListener("change", () => { setStatsAllowed(statsBox.checked); if (statsBox.checked) count("unroll", "view"); });
+}
+count("unroll", "view");

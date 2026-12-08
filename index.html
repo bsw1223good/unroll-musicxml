@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://hits.sh; connect-src blob:; base-uri 'none'; form-action 'none'">
 <title>Unroll Repeats for MusicXML</title>
 <meta name="description" content="Free in-browser alternative to MuseScore's Unroll Repeats command for supported MusicXML scores: expands repeat barlines, numbered endings and D.C./D.S./Coda/Fine playback markings. Unsupported structures are rejected. Files are processed locally.">
 <style>
@@ -73,6 +73,7 @@ a{color:var(--accent)}
 
   <footer>
     <p>Supported: partwise MusicXML with matching measure structures across parts; simple measure-boundary repeats with repeat counts from 1 to 16; supported numbered endings; and one D.C. or D.S. with supported Fine or Coda playback markings. Detected unsupported or ambiguous navigation structures are rejected. This is not a complete MusicXML playback engine. Check the output in your notation program before printing or sharing. Free and open source (MIT) — <a href="https://github.com/bsw1223good/unroll-musicxml" rel="noopener">source and issues</a>.</p>
+    <p><label><input type="checkbox" id="stats"> Allow usage statistics</label> — optional. If you allow it, this tool uses hits.sh to count page loads and processing events in aggregate. Hits.sh receives your IP address and standard browser request information. According to its <a href="https://hits.sh/privacy/" rel="noopener">privacy policy</a>, it does not track IP addresses. No file contents, filenames, pasted text or processing results are sent. The tool works normally without analytics.</p>
   </footer>
 </div>
 <script type="module" src="./app.js"></script>
